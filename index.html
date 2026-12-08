@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-Time Social Media Analysis</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="dashboard">
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">S</div>
+            <div>
+                <h2>Social Analytics</h2>
+                <p>REAL-TIME DASHBOARD</p>
+            </div>
+        </div>
+        <nav>
+            <a class="active" href="#overview">Overview</a>
+            <a href="#sentiment">Sentiment Analysis</a>
+            <a href="#videos">Top Videos</a>
+        </nav>
+        <div class="sidebar-footer">
+            <span class="status-dot"></span>
+            System Dashboard
+        </div>
+    </aside>
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <h1>Real-Time Social Media Analysis</h1>
+                <p>Monitor YouTube content and engagement analytics</p>
+            </div>
+            <div class="live-status">
+                <span class="status-dot"></span> Live Dashboard
+            </div>
+        </header>
+        <section class="search-section">
+            <div>
+                <h2>Search YouTube Topic</h2>
+                <p>Enter a keyword to analyze related YouTube videos.</p>
+            </div>
+            <div class="search-controls">
+                <input
+                    type="text"
+                    id="topicInput"
+                    placeholder="Example: Artificial Intelligence"
+                >
+                <button id="searchBtn" onclick="searchTopic()">Search</button>
+            </div>
+            <p id="searchStatus">Enter a topic to start analysis.</p>
+        </section>
+        <section id="overview">
+            <div class="section-heading">
+                <div>
+                    <h2>Overview</h2>
+                    <p id="activeKeyword">No topic searched yet</p>
+                </div>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <p>Total Videos</p>
+                    <h2 id="totalVideos">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Total Views</p>
+                    <h2 id="totalViews">0</h2>
+                </div>
+                <div class="stat-card">
+                    <p>Total Likes</p>
+                    <h2 id="totalLikes">0</h2>
+                </div>
+                <div class="stat-card">
+                    <p>Total Comments</p>
+                    <h2 id="totalComments">0</h2>
+                </div>
+            </div>
+        </section>
+        <section id="sentiment" class="content-section">
+            <div class="section-heading">
+                <div>
+                    <h2>Sentiment Analysis</h2>
+                    <p>Audience sentiment based on collected comments</p>
+                </div>
+            </div>
+            <div class="sentiment-card">
+                <div class="chart-container">
+                    <canvas id="sentimentChart"></canvas>
+                </div>
+                <div class="sentiment-details">
+                    <div class="sentiment-item">
+                        <span class="sentiment-indicator positive"></span>
+                        <div>
+                            <h3 id="positiveCount">0</h3>
+                            <p>Positive</p>
+                        </div>
+                        <strong id="positivePercent">0%</strong>
+                    </div>
+                    <div class="sentiment-item">
+                        <span class="sentiment-indicator neutral"></span>
+                        <div>
+                            <h3 id="neutralCount">0</h3>
+                            <p>Neutral</p>
+                        </div>
+                        <strong id="neutralPercent">0%</strong>
+                    </div>
+                    <div class="sentiment-item">
+                        <span class="sentiment-indicator negative"></span>
+                        <div>
+                            <h3 id="negativeCount">0</h3>
+                            <p>Negative</p>
+                        </div>
+                        <strong id="negativePercent">0%</strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="videos" class="content-section">
+            <div class="section-heading">
+                <div>
+                    <h2>Top Videos</h2>
+                    <p>Most viewed videos for the searched topic</p>
+                </div>
+            </div>
+            <div id="topVideos" class="videos-grid">
+                <div class="empty-state">
+                    Search a topic to display YouTube videos.
+                </div>
+            </div>
+        </section>
+        <footer>
+            Real-Time Social Media Analysis | YouTube Analytics Dashboard
+        </footer>
+    </main>
+</div>
+<script src="/static/script.js"></script>
+</body>
+</html>
